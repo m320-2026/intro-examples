@@ -31,7 +31,7 @@ class Employee extends Person {
     this.boss = boss;
   }
 
-  describe(): string {
+  override describe(): string {
     const description = `${super.fullName()} working at ${this.company}`;
     if (this.boss != null) {
       return `${description} (under ${this.boss.describe()})`;
@@ -53,12 +53,12 @@ class Customer extends Person {
     this.revenue += amount;
   }
 
-  describe(): string {
+  override describe(): string {
     return `${super.fullName()} worth ${this.revenue}`;
   }
 }
 
-const ceo = new Employee("Biff", "Webster", "ACME Inc.", null);
+const ceo = new Employee("Biff", "Webster", "ACME Inc.");
 const janitor = new Employee("Joe", "Doe", "ACME Inc.", ceo);
 console.log(ceo.describe());
 console.log(janitor.describe());
